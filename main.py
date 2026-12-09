@@ -2,12 +2,10 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 
-# All tasks are kept in this list while the program runs.
-# Each task is a list: [id, task, category, priority, status]
+
 tasks = []
 
 
-# ---------- Read the file ----------
 def load_tasks():
     try:
         file = open("tasks.csv", "r")
@@ -20,7 +18,7 @@ def load_tasks():
         print("No tasks.csv file found. Starting with an empty list.")
 
 
-# ---------- Write the file ----------
+
 def save_tasks():
     file = open("tasks.csv", "w")
     file.write("id,task,category,priority,status\n")
@@ -35,7 +33,7 @@ def add_task():
     if name == "":
         print("Error: task name cannot be empty.")
         return
-    name = name.replace(",", " ")       # commas would break the CSV file
+    name = name.replace(",", " ")      
 
     category = input("Category (Study/Personal/Health/Work): ").strip().capitalize()
     if category != "Study" and category != "Personal" and category != "Health" and category != "Work":
@@ -47,7 +45,7 @@ def add_task():
         print("Error: priority must be High, Medium or Low.")
         return
 
-    # new id = biggest id + 1
+  
     biggest = 0
     for t in tasks:
         if int(t[0]) > biggest:
